@@ -5,13 +5,14 @@
 #include <string_view>
 
 namespace CollectorStatues {
-enum class Source { None, Descent, Act, Cow, Class };
+enum class Source { None, Descent, Act, Cow, Class, Gamble, Chest, Cube, Terror, Shrine, ActBoss, Superunique, Rack, Breakable, Runeword };
 struct DropRule {
     Source source{Source::None};
     unsigned denominator{},checkpointDenominator{};
     unsigned firstFloor{},lastFloor{};
     int selector{-1}; // Zero-based act or player class, depending on source.
     bool hellOnly{};
+    unsigned goldPrice{}; // Gamble offers only; displayed and charged price.
 };
 constexpr DropRule Descent(unsigned first,unsigned last,unsigned normal=10000,unsigned checkpoint=1000) noexcept {
     return {Source::Descent,normal,checkpoint,first,last,-1,false};
@@ -24,6 +25,24 @@ constexpr DropRule Cow(unsigned denominator=1000000) noexcept {
 }
 constexpr DropRule Class(int playerClass,unsigned denominator=1000000) noexcept {
     return {Source::Class,denominator,0,0,0,playerClass,true};
+}
+constexpr DropRule Gamble(unsigned denominator=100000,unsigned price=250000) noexcept {
+    return {Source::Gamble,denominator,0,0,0,-1,false,price};
+}
+constexpr DropRule Chest(unsigned denominator=10000) noexcept {
+    return {Source::Chest,denominator,0,0,0,-1,false};
+}
+constexpr DropRule Cube(unsigned denominator=10000) noexcept {
+    return {Source::Cube,denominator,0,0,0,-1,false};
+}
+constexpr DropRule Terror(unsigned denominator=100000) noexcept {
+    return {Source::Terror,denominator,0,0,0,-1,false};
+}
+constexpr DropRule Shrine(unsigned denominator=1000) noexcept {
+    return {Source::Shrine,denominator,0,0,0,-1,false};
+}
+constexpr DropRule Event(Source source,unsigned denominator) noexcept {
+    return {source,denominator,0,0,0,-1,false};
 }
 struct Definition { unsigned id{};uint32_t code{};DropRule drop{}; };
 
@@ -51,6 +70,16 @@ inline constexpr auto Definitions=std::to_array<Definition>({
     {18,D2RL::Items::MakeItemCode("s18"),Class(5)}, // Druid
     {19,D2RL::Items::MakeItemCode("s19"),Class(6)}, // Assassin
     {20,D2RL::Items::MakeItemCode("s20"),Class(7)}, // Warlock
+    {21,D2RL::Items::MakeItemCode("s21"),Gamble()}, // The Blind Bargain
+    {22,D2RL::Items::MakeItemCode("s22"),Chest()}, // The Vaultbound Warden
+    {23,D2RL::Items::MakeItemCode("s23"),Cube()}, // The Horadric Artificer
+    {24,D2RL::Items::MakeItemCode("s24"),Terror()}, // Warden of Dread
+    {25,D2RL::Items::MakeItemCode("s25"),Shrine()}, // The Last Offering
+    {26,D2RL::Items::MakeItemCode("s26"),Event(Source::ActBoss,2000)}, // Crown of Ruin
+    {27,D2RL::Items::MakeItemCode("s27"),Event(Source::Superunique,10000)}, // Bearer of the Black Sigil
+    {28,D2RL::Items::MakeItemCode("s28"),Event(Source::Rack,2000)}, // The Last Quartermaster
+    {29,D2RL::Items::MakeItemCode("s29"),Event(Source::Breakable,100000)}, // The Dustbound Scavenger
+    {30,D2RL::Items::MakeItemCode("s30"),Event(Source::Runeword,1000)}, // The Runebinder
 });
 inline constexpr size_t Count=Definitions.size();
 
@@ -81,8 +110,9 @@ constexpr std::array<char,5> CodeText(uint32_t code) noexcept {
 }
 constexpr bool ValidRule(const DropRule& rule) noexcept {
     if(rule.source==Source::None)
-        return rule.denominator==0&&rule.checkpointDenominator==0&&rule.firstFloor==0&&rule.lastFloor==0&&rule.selector==-1;
+        return rule.denominator==0&&rule.checkpointDenominator==0&&rule.firstFloor==0&&rule.lastFloor==0&&rule.selector==-1&&!rule.goldPrice;
     if(!rule.denominator)return false;
+    if(rule.source!=Source::Gamble&&rule.goldPrice)return false;
     if(rule.source==Source::Descent)
         return rule.firstFloor>=1&&rule.firstFloor<=rule.lastFloor&&rule.lastFloor<=60&&rule.selector==-1;
     if(rule.firstFloor||rule.lastFloor||rule.checkpointDenominator)return false;
@@ -90,6 +120,10 @@ constexpr bool ValidRule(const DropRule& rule) noexcept {
     case Source::Act:return rule.selector>=0&&rule.selector<5;
     case Source::Class:return rule.selector>=0&&rule.selector<8;
     case Source::Cow:return rule.selector==-1;
+    case Source::Gamble:return rule.selector==-1&&rule.goldPrice>0&&rule.goldPrice<=0x7fffffffu;
+    case Source::Chest:case Source::Cube:case Source::Terror:case Source::Shrine:
+    case Source::ActBoss:case Source::Superunique:case Source::Rack:case Source::Breakable:case Source::Runeword:
+        return rule.selector==-1;
     default:return false;
     }
 }

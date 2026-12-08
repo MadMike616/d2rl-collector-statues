@@ -30,7 +30,7 @@ namespace CollectorSound {
 bool Install(const D2RL::PluginContext* context) noexcept {
     using namespace CollectorSoundProfile;
     admitted.store(false);warned.store(false);
-    if(!context->CheckExpectedBytes(PlaybackRva,PlaybackBytes.data(),static_cast<uint32_t>(PlaybackBytes.size()))
+    if(!D2RL::CheckExpectedBytesOrCallThrough(context,PlaybackRva,PlaybackBytes.data(),static_cast<uint32_t>(PlaybackBytes.size()))
         ||!context->CheckExpectedBytes(LookupRva,LookupBytes.data(),static_cast<uint32_t>(LookupBytes.size()))) {
         context->LogWarn("Collector Statues: opening sound disabled because the native audio code did not match its validated layout.");return false;
     }

@@ -16,7 +16,7 @@ template<class F> void Reject(F&& operation,const char* message) {
 constexpr auto Expanded() {
     std::array<Definition,Count+5> result{};
     for(size_t i=0;i<Count;++i)result[i]=Definitions[i];
-    result[Count+0]={42,D2RL::Items::MakeItemCode("s21"),Act(0,12345)};
+    result[Count+0]={42,D2RL::Items::MakeItemCode("g021"),Act(0,12345)};
     result[Count+1]={105,D2RL::Items::MakeItemCode("z99"),Act(0,54321)};
     result[Count+2]={777,D2RL::Items::MakeItemCode("t021"),Class(4,98765)};
     result[Count+3]={900,D2RL::Items::MakeItemCode("mbx"),{}};
@@ -43,7 +43,7 @@ int main() {
         Check(CodeById(id)==old,"existing statue IDs and item codes are unchanged");
     }
     Check(!CodeById(0)&&!CodeById(999999),"unknown IDs cannot generate an accidental item code");
-    Check(RegisteredCode(D2RL::Items::MakeItemCode("s21"),expanded)
+    Check(RegisteredCode(D2RL::Items::MakeItemCode("g021"),expanded)
         &&RegisteredCode(D2RL::Items::MakeItemCode("z99"),expanded)
         &&RegisteredCode(D2RL::Items::MakeItemCode("t021"),expanded),"added, non-s and four-character item codes are recognized");
     Check(RegisteredCode(D2RL::Items::MakeItemCode("s01")&0xffffffu)

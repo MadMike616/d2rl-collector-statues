@@ -238,7 +238,7 @@ int main() {
     Check(Activate(&context, &click, nullptr) == ItemInteractions::Decision::Continue, "ground interaction is unaffected");
     Reset(); for (unsigned n = 0; n <= 21; ++n) {
         const auto code = Items::MakeItemCode('s', static_cast<char>('0' + n / 10), static_cast<char>('0' + n % 10));
-        Check(StatueCode(code) == (n >= 1 && n <= 20), "exactly the twenty statue codes are accepted");
+        Check(StatueCode(code) == (n >= 1 && n <= CollectorStatues::Count), "exactly the registered statue codes are accepted");
     }
     Reset(); char buffer[128]{};
     SharedEvents::ItemTooltipEvent text{.structSize = SharedEvents::ItemTooltipEventSize, .item = 10, .text = buffer, .capacity = sizeof(buffer)};
@@ -270,10 +270,15 @@ int main() {
     DataTableService fakeTables{.serviceSize=DataTableServiceSize,.serviceVersion=DataTableService::AbiVersion,.findRowByCode=FindClass};
     CollectorNative::RefreshClasses(&context,&fakeTables);
     for(unsigned bank=1;bank<=3;++bank)for(unsigned cls=0;cls<400;++cls)
-        Check(CollectorNative::HideUnidentified(3455,bank,cls)==(cls>bank*100&&cls<=bank*100+20),"unidentified suppression is isolated to each bank's twenty statue classes");
+        Check(CollectorNative::HideUnidentified(3455,bank,cls)==(cls>bank*100&&cls<=bank*100+CollectorStatues::Count),"unidentified suppression is isolated to each bank's registered statue classes");
     Check(!CollectorNative::HideUnidentified(3454,3,301)&&!CollectorNative::HideUnidentified(3455,0,301),"other strings and invalid banks retain original behavior");
     missingClass=true;CollectorNative::RefreshClasses(&context,&fakeTables);
     Check(!CollectorNative::HideUnidentified(3455,3,301),"incomplete class lookup fails closed");
     Check(!std::strcmp(D2RLoaderGetPluginInfo()->description,"Handles collection statue logic"),"extension description matches requested wording");
+    for(const auto& definition:CollectorStatues::Definitions) {
+        Reset();fixture.code=definition.code;serverFixture.code=definition.code;
+        Activate(&context,&click,nullptr);Run();
+        Check(edits==1,"every registered statue box opens without a character-class drop eligibility check");
+    }
     std::puts("PASS: UI/server domain separation, identity preservation, moved/foreign/ambiguous items, input isolation, tooltip lifecycle, mouse freshness, bank-specific label suppression and game exit.");
 }

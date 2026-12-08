@@ -18,7 +18,7 @@ constexpr PluginInfo Info{
     .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = "collector-statues",
     .name = "Collector Statues",
-    .version = "1.0.0",
+    .version = "1.4.7",
     .author = "MadMike",
     .description = "Handles collection statue logic",
     .flags = PluginFlags::Shared | PluginFlags::ModScopedOnly | PluginFlags::NativeHooks,
@@ -446,6 +446,8 @@ D2RL_PLUGIN_EXPORT bool D2RLoaderLoadPlugin(const D2RL::PluginContext* context) 
     using namespace D2RL;
     if (!HasContext(context)) return false;
     owner = context;
+    if(!context->EnsureConfig("# Collector Statues metadata; this does not enable or disable the plugin.\n[iht]\nexclude = false\n"))
+        context->LogWarn("Collector Statues: could not create missing IHT metadata defaults; existing configuration was left unchanged.");
     if (context->QueryService(&items) != ServiceQueryResult::Success || !HasItemServiceField(items, ItemServiceRequiredSize)
         || !items->getItemInfo || !items->editItem
         || context->QueryService(&threads) != ServiceQueryResult::Success || !HasThreadServiceField(threads, ThreadServiceRequiredSize)

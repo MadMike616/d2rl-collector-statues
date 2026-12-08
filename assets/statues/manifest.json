@@ -1,0 +1,32 @@
+[
+  {
+    "id": 26,
+    "source_file": "statue_26.png",
+    "sha256": "a81a28d773ddcc0a0e2ae038745f6c6e4569d624a2b196782451b49c0fe60ad0",
+    "display_name": "Crown of Ruin"
+  },
+  {
+    "id": 27,
+    "source_file": "statue_27.png",
+    "sha256": "c3de020e4fc3177b542ad6d5058158cd032fae798a5aa8f08cc5f414a9dbf496",
+    "display_name": "Bearer of the Black Sigil"
+  },
+  {
+    "id": 28,
+    "source_file": "statue_28.png",
+    "sha256": "9fc7f32923b0d7ccb38e921276aae4b88bef783ec696134e43efb0dcd412fce8",
+    "display_name": "The Last Quartermaster"
+  },
+  {
+    "id": 29,
+    "source_file": "statue_29.png",
+    "sha256": "8d74b1083f10daffd1b3e360e83191b9d8afe15d1921d903d3e576d418ea90b7",
+    "display_name": "The Dustbound Scavenger"
+  },
+  {
+    "id": 30,
+    "source_file": "statue_30.png",
+    "sha256": "d9f992937857ffb2a6d5c1c424842859c74becc9fd54eac0636174de3a4fa543",
+    "display_name": "The Runebinder"
+  }
+]

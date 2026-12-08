@@ -1,0 +1,3 @@
+# Collector Statues metadata; this does not enable or disable the plugin.
+[iht]
+exclude = false

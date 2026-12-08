@@ -106,7 +106,7 @@ bool Install(const PluginContext* c) noexcept {
     const Lifecycle::DataTablesLoadedListener listener{.structSize=Lifecycle::DataTablesLoadedListenerSize,.callback=TablesLoaded};
     Lifecycle::ListenerHandle listenerHandle{};
     if(life->registerDataTablesLoadedListener(c,&listener,&listenerHandle)!=Lifecycle::Result::Success)return false;
-    lookup=reinterpret_cast<Lookup>(c->exeBase+0x3e2b730);
+    lookup=reinterpret_cast<Lookup>(c->exeBase+0x3e2c4c6);
     CollectorStatuesContinueA=c->exeBase+CallARva+5;
     CollectorStatuesContinueB=c->exeBase+CallBRva+5;
     Mutations::TransactionHandle transaction{};

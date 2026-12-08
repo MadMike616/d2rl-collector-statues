@@ -21,12 +21,14 @@ def main():
           'baal','bloodraven','summoner','izual','deseis','infector','vizier','lister']
     council=['ismail','geleb','toorc','bremm','wyand','maffer']
     monsters=['Id\t*hcIdx']
+    monsters += ['fallen2\t30','andariel\t156','duriel\t211','mephisto\t242','diablo\t243','baalcrab\t544','uberdiablo\t705','diabloclone\t333']
     for floor in range(10,61,10):
         prefix='descent' if floor==10 else f'descent{floor}'
         names=[f'{prefix}_{name}{suffix}' for name in solo for suffix in ['', '_2', '_3']]
         names += [f'{prefix}_{name}' for name in council]
         for name in names:monsters.append(f'{name}\t{3000+len(monsters)-1}')
     (excel/'monstats.txt').write_text('\n'.join(monsters)+'\n',encoding='utf-8')
+    (excel/'superuniques.txt').write_text('Superunique\tClass\thcIdx\nTest named\tfallen2\t0\nTest clone\tuberdiablo\t1\n',encoding='utf-8')
     catalog=Path(__file__).resolve().parents[1]/'src/statue_definitions.h'
     entries=re.findall(r'^\s*\{\s*(\d+)\s*,\s*D2RL::Items::MakeItemCode\("([^"\n]+)"\)',catalog.read_text(encoding='utf-8'),re.M)
     if not entries:raise RuntimeError('No statue registrations found')

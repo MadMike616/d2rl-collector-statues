@@ -4,7 +4,7 @@
 #include "statue_definitions.h"
 
 namespace CollectorDrops {
-enum class Category : unsigned { Descent, Act, Cow, Class };
+enum class Category : unsigned { Descent, Act, Cow, Class, Terror, Chest, Cube, Gamble, Shrine, ActBoss, Superunique, Rack, Breakable, Runeword, Count };
 struct Area {
     int act{-1};
     unsigned floor{};
@@ -15,6 +15,8 @@ struct Kill {
     unsigned difficulty{};
     int playerClass{-1};
     bool checkpointBoss{};
+    bool terrorized{};
+    bool actBoss{},superunique{};
 };
 struct Chance { unsigned statue{}, denominator{}; Category category{}; };
 template<size_t N> struct ChanceList { std::array<Chance,N> values{}; unsigned count{}; };
@@ -38,6 +40,11 @@ constexpr ChanceList<N> EligibleFrom(const Kill& kill,const std::array<Collector
         case Source::Cow:matches=kill.area.cow;category=Category::Cow;break;
         case Source::Class:matches=kill.playerClass==rule.selector;category=Category::Class;break;
         case Source::None:break;
+        case Source::Terror:matches=kill.terrorized;category=Category::Terror;break;
+        case Source::ActBoss:matches=!kill.area.descent&&kill.actBoss;category=Category::ActBoss;break;
+        case Source::Superunique:matches=!kill.area.descent&&!kill.actBoss&&kill.superunique;category=Category::Superunique;break;
+        case Source::Gamble:case Source::Chest:case Source::Cube:case Source::Shrine:
+        case Source::Rack:case Source::Breakable:case Source::Runeword:break;
         }
         if(matches) {
             const auto denominator=rule.source==Source::Descent&&kill.checkpointBoss&&rule.checkpointDenominator
