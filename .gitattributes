@@ -6,3 +6,6 @@
 *.md text eol=lf
 *.py text eol=lf
 CMakeLists.txt text eol=lf
+
+# Exclude the workspace-only hook inventory template.
+HOOK_INVENTORY_TEMPLATE.md export-ignore

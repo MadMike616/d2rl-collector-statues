@@ -75,3 +75,7 @@ The full audio witness was requalified for its single moved GetResolvedValueC7 c
 
 
 All 30 natural-source statue cases and opening behavior were confirmed in-game on 2026-12-08. The separate guaranteed-chance test build and console fixtures are not distributed. Individual negative controls and per-statue full-restart persistence were not separately itemized in the final report.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.

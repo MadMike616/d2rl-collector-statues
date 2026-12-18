@@ -1,4 +1,6 @@
-# Collector Statues 1.4.7
+# Changelog
+
+## 1.4.7
 
 - Update statue collection and natural-source drops for D2RLoader 1.4.1.
 - Prevent repeated reports of one runeword completion from awarding duplicate Runebinder boxes.
